@@ -161,7 +161,7 @@ class FewShotPeriodicAction(periodic_actions.PeriodicCallback):
         rngs = dict(zip(rng_keys, rngs))
       else:
         rngs = {}
-      return FewShotState(rngs=rngs)
+      return FewShotState(rngs=rngs)  # pyrefly: ignore[bad-argument-type]
 
     def callback_fn(step: int, t: Optional[float], variables: PyTree, **kwargs):
       del t  # Unused.
