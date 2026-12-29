@@ -103,7 +103,7 @@ def process_has_contiguous_device_slice(devices: np.ndarray,
   s = tuple(map(lambda i, j: slice(i, j+1),
                 np.min(local_device_indices, axis=1),
                 np.max(local_device_indices, axis=1)))
-  return is_local_device[s].all()
+  return is_local_device[s].all()  # pyrefly: ignore[bad-return]
 
 
 def processes_have_contiguous_device_slices(devices: np.ndarray) -> bool:
